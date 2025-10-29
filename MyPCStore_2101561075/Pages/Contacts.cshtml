@@ -1,0 +1,116 @@
+﻿@page
+@model MyPCStore_2101561075.Pages.ContactsModel
+@{
+    ViewData["Title"] = "Contacts";
+}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;400;700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap-icons.css" />
+
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/templatemo-festava-live.css" />
+
+    <link rel="stylesheet" href="~/css/EmailCss.css" asp-append-version="true" />
+    </head>
+    <body style="background-color:lightgray">
+        <h1>@ViewData["Title"]</h1>
+
+        <p>If you have any questions do not hold back. We have 24/7 support which you can access by writing us a quick email from here or by calling the numbers provided below.</p>
+
+        <div>
+            <div class="fcf-body">
+                <div id="fcf-form">
+                    <h3 class="fcf-h3">Contact us</h3>
+
+                    @if (Model.errorMessage.Length > 0)
+                    {
+                        <div class='alert alert-warning alert-dismissible fade show' role='alert'>
+                            <strong>@Model.errorMessage</strong>
+                            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+                        </div>
+                    }
+
+                    <form id="fcf-form-id" class="fcf-form-class" method="POST">
+                        <div class="fcf-form-group">
+                            <label for="Name" class="fcf-label">Your name</label>
+                            <div class="fcf-input-group">
+                                <input type="text" class="form-control" name="name" value="@Model.emailInfo.name">
+                            </div>
+                        </div>
+
+                        <div class="fcf-form-group">
+                            <label for="Email" class="fcf-label">Your email address</label>
+                            <div class="fcf-input-group">
+                                <input type="text" class="form-control" name="email" value="@Model.emailInfo.email">
+                            </div>
+                        </div>
+
+                        <div class="fcf-form-group">
+                            <label for="Message" class="fcf-label">Your message</label>
+                            <div class="fcf-input-group">
+                                <input type="text" class="form-control" name="message" value="@Model.emailInfo.message">
+                            </div>
+                        </div>
+
+                        <div class="fcf-form-group">
+                            <button type="submit" id="fcf-button" class="fcf-btn fcf-btn-primary fcf-btn-lg fcf-btn-block">Send Message</button>
+                        </div>
+                    </form>
+                    @if (Model.successMessage.Length > 0)
+                    {
+                        <div class="row mb-3">
+                            <div class="col-sm-9">
+                                <div class='alert alert-success alert-dismissible fade show' role='alert'>
+                                    <strong>@Model.successMessage</strong>
+                                    <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                
+
+                <div class="container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d698.1542114627949!2d24.74222570273573!3d42.135862734281936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbg!4v1674791174057!5m2!1sen!2sbg"
+                            width="400"
+                            height="300"
+                            border="0"
+                            style="border: 5px solid #555;"
+                            allowfullscreen=""
+                            aria-hidden="false"
+                            tabindex="0">
+                    </iframe>
+
+                    <div class="container1">
+                        <p class="text">Head Manager - Ivan Kozarski</p>
+                        <p class="text">Phone: 089 123 1234</p>
+                        <p class="text">Email: ivan.kozarq@gmail.com</p>
+                    </div>
+
+                <div class="container1">
+                        <p class="text">24/7 Customer Support</p>
+                        <p class="text">Phone: 089 321 4321</p>
+                        <p class="text">Phone: 087 321 4321</p>
+                        <p class="text">Email: suportBGCars@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div> 
+                <p>.</p>
+                <p>.</p>
+            </div>
+        </div>
+    </body>
+</html>

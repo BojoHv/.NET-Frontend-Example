@@ -1,0 +1,63 @@
+﻿@page
+@model MyPCStore_2101561075.Pages.Clients.IndexModel
+@{
+}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;400;700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap-icons.css" />
+
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/templatemo-festava-live.css" />
+    </head>
+    <body style="background-color:lightgray">
+        <br>
+        <h2>List of Clients</h2>
+        <a class='btn btn-primary btn-sm' href='/Clients/Create'>New Client</a>
+        <table class="table">
+            <thread>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Created At</th>
+                    <th>Action</th>
+                </tr>
+            </thread>
+            <tbody>
+                @foreach(var item in Model.listClients)
+                {
+                    <tr>
+                        <td>@item.id</td>
+                        <td>@item.name</td>
+                        <td>@item.email</td>
+                        <td>@item.phone</td>
+                        <td>@item.address</td>
+                        <td>@item.username</td>
+                        <td>@item.password</td>
+                        <td>@item.created_at</td>
+                        <td>
+                            <a class="btn-primary btn-sm" href="/Clients/Edit?id=@item.id">Edit</a>
+                            <a class="btn-danger btn-sm" href="/Clients/Delete?id=@item.id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </body>
+</html>
